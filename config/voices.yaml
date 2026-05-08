@@ -1,0 +1,57 @@
+# ============================================================
+# Voice Configuration for SSDP TTS Engine
+# ============================================================
+
+voices:
+  - id: "eg_male_young"
+    name: "أحمد - شاب"
+    gender: "male"
+    age_group: "young"
+    region: "cairo"
+    pitch_offset: 0
+    speed_factor: 1.0
+
+  - id: "eg_male_mid"
+    name: "محمد - متوسط العمر"
+    gender: "male"
+    age_group: "middle"
+    region: "cairo"
+    pitch_offset: -1
+    speed_factor: 0.95
+
+  - id: "eg_male_old"
+    name: "عم حسن - كبير"
+    gender: "male"
+    age_group: "senior"
+    region: "alexandria"
+    pitch_offset: -2
+    speed_factor: 0.88
+
+  - id: "eg_female_young"
+    name: "نور - شابة"
+    gender: "female"
+    age_group: "young"
+    region: "cairo"
+    pitch_offset: 3
+    speed_factor: 1.05
+
+  - id: "eg_female_mid"
+    name: "سارة - متوسطة العمر"
+    gender: "female"
+    age_group: "middle"
+    region: "giza"
+    pitch_offset: 2
+    speed_factor: 0.95
+
+  - id: "eg_female_old"
+    name: "أم كريم - كبيرة"
+    gender: "female"
+    age_group: "senior"
+    region: "upper_egypt"
+    pitch_offset: 1
+    speed_factor: 0.85
+
+# Voice rotation strategy
+rotation:
+  strategy: "balanced"       # balanced | random | sequential
+  max_consecutive_same: 3    # Max times same voice used in a row

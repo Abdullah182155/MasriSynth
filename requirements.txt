@@ -1,0 +1,23 @@
+# SSDP - Synthetic Speech Data Pipeline
+# ======================================
+
+# Core
+pyyaml>=6.0
+
+# Audio Processing
+numpy>=1.24
+scipy>=1.11
+
+# TTS Engines
+edge-tts>=6.1                     # Microsoft Edge TTS (primary, Arabic voices)
+gTTS>=2.5                         # Google TTS (fallback)
+imageio-ffmpeg>=0.5               # Bundled ffmpeg for MP3→WAV conversion
+
+# LLM Refinement (optional)
+google-generativeai>=0.8          # Gemini Flash post-processor
+
+# Quality Analysis
+tabulate>=0.9                     # Stats display
+
+# Utilities
+aiohttp>=3.9                      # Async HTTP (edge-tts dependency)

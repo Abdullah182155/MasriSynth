@@ -1,0 +1,113 @@
+# ============================================================
+# SSDP Pipeline Configuration
+# Synthetic Speech Data Pipeline for Egyptian Arabic STT
+# ============================================================
+
+pipeline:
+  name: "SSDP-Egyptian-Arabic"
+  version: "1.0.0"
+  batch_size: 10
+  max_concurrent_tts: 5
+  log_level: "INFO"
+
+# --- Prompt Generation ---
+prompt_engine:
+  num_samples: 50
+  min_words: 3
+  max_words: 25
+  code_switch_probability: 0.20
+  filler_probability: 0.25
+  spelling_variant_probability: 0.30
+  max_scenario_ratio: 0.15
+  dedup_jaccard_threshold: 0.85
+
+# --- LLM Refiner (Gemini Flash) ---
+llm_refiner:
+  enabled: false                          # Set to true + set GEMINI_API_KEY env var
+  api_key: "${GEMINI_API_KEY}"            # Set via environment variable
+  model: "gemini-2.0-flash"
+  batch_size: 5                           # Sentences per API call (saves quota)
+  rate_limit_rpm: 10                      # Max requests per minute (free tier safe)
+
+# --- TTS Engine ---
+tts_engine:
+  primary: "edge"            # edge | gtts | simulation
+  fallback: "simulation"
+  audio_format: "wav"
+  sample_rate: 16000
+  channels: 1
+  elevenlabs:
+    api_key: "${ELEVENLABS_API_KEY}"
+    model: "eleven_multilingual_v2"
+  gtts:
+    lang: "ar"
+    slow: false
+
+# --- Augmentation ---
+augmentation:
+  enabled: true
+  noise_probability: 0.40
+  reverb_probability: 0.30
+  telephone_probability: 0.15
+  speed_probability: 0.35
+  pitch_probability: 0.30
+  volume_probability: 0.50
+  clipping_probability: 0.10
+  speed_range: [0.85, 1.25]
+  pitch_semitone_range: [-2, 3]
+  volume_db_range: [-6, 3]
+  snr_range: [10, 25]
+
+# --- Quality Engine ---
+quality:
+  weights:
+    duration: 0.15
+    silence: 0.20
+    alignment: 0.30
+    repetition: 0.15
+    language: 0.10
+    snr: 0.10
+  thresholds:
+    auto_accept: 0.80
+    auto_reject: 0.50
+  duration:
+    min_sec: 1.0
+    max_sec: 15.0
+    hard_min: 0.5
+    hard_max: 30.0
+  silence:
+    max_ratio: 0.30
+    reject_ratio: 0.60
+    energy_threshold: 0.01
+    frame_ms: 30
+
+# --- Review Server ---
+review:
+  host: "127.0.0.1"
+  port: 8080
+  batch_size: 50
+
+# --- Export ---
+export:
+  format: "jsonl"
+  include_rejected: false
+  audio_subdir: "audio"
+  manifest_name: "manifest.jsonl"
+
+# --- Storage Paths ---
+storage:
+  base_dir: "data"
+  texts_dir: "data/texts"
+  audio_raw_dir: "data/audio/raw"
+  audio_aug_dir: "data/audio/augmented"
+  metadata_db: "data/metadata/ssdp.db"
+  logs_dir: "data/logs"
+  exports_dir: "data/exports"
+  cache_dir: "data/cache"
+
+# --- Reliability ---
+reliability:
+  max_retries: 3
+  retry_backoff: [2, 5, 15]
+  checkpoint_enabled: true
+  cache_enabled: true
